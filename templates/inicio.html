@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block titulo %}Início{% endblock %}
+
+{% block conteudo %}
+
+<div class="cabecalho-pagina">
+    <div>
+        <h1>Olá, {{ session.primeiro_nome }}</h1>
+        <p class="texto-suave">Seus documentos, organizados por categoria.</p>
+    </div>
+    <a href="{{ url_for('documento.novo') }}" class="botao">Novo documento</a>
+</div>
+
+<h2>Categorias</h2>
+<div class="grade-pastas">
+
+    <a href="{{ url_for('documento.listar') }}" class="pasta pasta-todos">
+        <span class="pasta-nome">Todos os documentos</span>
+        <span class="pasta-contagem">{{ total }} documento{% if total != 1 %}s{% endif %}</span>
+    </a>
+
+    {% for categoria, quantidade in contagem.items() %}
+    <a href="{{ url_for('documento.listar', categoria=categoria) }}" class="pasta">
+        <span class="pasta-nome">{{ categoria }}</span>
+        <span class="pasta-contagem">{{ quantidade }} documento{% if quantidade != 1 %}s{% endif %}</span>
+    </a>
+    {% endfor %}
+
+</div>
+
+<h2>Documentos recentes</h2>
+
+{% if recentes %}
+    <div class="cartao cartao-tabela">
+        <div class="tabela-rolagem">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Categoria</th>
+                        <th>Produto</th>
+                        <th>Garantia</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for documento in recentes %}
+                    <tr>
+                        <td>{{ documento.nome }}</td>
+                        <td><span class="etiqueta">{{ documento.categoria }}</span></td>
+                        <td>{{ documento.produto or "—" }}</td>
+                        <td>{% include "selo_garantia.html" %}</td>
+                        <td class="acoes">
+                            <a href="{{ url_for('documento.detalhes', documento_id=documento.id) }}">Ver</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <p><a href="{{ url_for('documento.listar') }}">Ver todos os documentos</a></p>
+{% else %}
+    <div class="cartao vazio">
+        <p>Nenhum documento por aqui ainda. Cadastre sua primeira nota fiscal, garantia ou comprovante.</p>
+        <a href="{{ url_for('documento.novo') }}" class="botao">Cadastrar documento</a>
+    </div>
+{% endif %}
+
+{% endblock %}

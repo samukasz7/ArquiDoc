@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{# Este formulário serve para cadastrar (documento.id vazio) e para editar (documento.id preenchido) #}
+
+{% block titulo %}{% if documento.id %}Editar documento{% else %}Novo documento{% endif %}{% endblock %}
+
+{% block conteudo %}
+<div class="pagina-estreita">
+
+<div class="cabecalho-pagina">
+    <div>
+        <h1>{% if documento.id %}Editar documento{% else %}Novo documento{% endif %}</h1>
+        <p class="texto-suave">Os campos com * são obrigatórios.</p>
+    </div>
+</div>
+
+<div class="cartao">
+    <form method="post" class="formulario">
+
+        <label for="nome">Nome do documento *</label>
+        <input type="text" id="nome" name="nome" value="{{ documento.nome }}" placeholder="Ex.: Nota fiscal da geladeira" required>
+
+        <label for="categoria">Categoria *</label>
+        <select id="categoria" name="categoria" required>
+            <option value="">Escolha uma categoria</option>
+            {% for categoria in categorias %}
+                <option value="{{ categoria }}" {% if categoria == documento.categoria %}selected{% endif %}>{{ categoria }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="produto">Produto relacionado</label>
+        <input type="text" id="produto" name="produto" value="{{ documento.produto }}" placeholder="Ex.: Geladeira Frost Free 400 L">
+
+        <div class="linha-dupla">
+            <div>
+                <label for="data_compra">Data da compra</label>
+                <input type="date" id="data_compra" name="data_compra" value="{{ documento.data_compra }}">
+            </div>
+            <div>
+                <label for="data_fim_garantia">Fim da garantia</label>
+                <input type="date" id="data_fim_garantia" name="data_fim_garantia" value="{{ documento.data_fim_garantia }}">
+            </div>
+        </div>
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" name="descricao" placeholder="Loja, número da nota, observações...">{{ documento.descricao }}</textarea>
+
+        <div class="botoes-formulario">
+            <button type="submit" class="botao">{% if documento.id %}Salvar alterações{% else %}Cadastrar documento{% endif %}</button>
+            <a href="{{ url_for('documento.listar') }}" class="botao botao-claro">Cancelar</a>
+        </div>
+
+    </form>
+</div>
+
+</div>
+{% endblock %}

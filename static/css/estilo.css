@@ -1,0 +1,317 @@
+/* ==========================================================
+   ArquiDoc - Folha de estilo
+   Tema: tons claros com detalhes em verde
+   ========================================================== */
+
+
+/* ---------- 1. Cores do sistema ----------
+   As cores ficam guardadas em variáveis. Para trocar o verde
+   do sistema inteiro, basta mudar o valor aqui. */
+:root {
+    --verde: #23824f;
+    --verde-escuro: #1b6a40;
+    --verde-claro: #e6f4ec;
+    --verde-borda: #bddfcb;
+
+    --fundo: #f5f8f6;
+    --branco: #ffffff;
+    --texto: #1f2b25;
+    --texto-suave: #5f6f66;
+    --borda: #d9e4dd;
+    --cinza-claro: #edf0ee;
+
+    --vermelho: #c0392b;
+    --vermelho-escuro: #9c2a20;
+    --vermelho-claro: #fbeceb;
+}
+
+
+/* ---------- 2. Configurações gerais ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--texto);
+    background-color: var(--fundo);
+}
+
+h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.2; }
+h2 { margin: 40px 0 16px; font-size: 18px; }
+p  { margin: 0 0 12px; }
+
+a { color: var(--verde); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Contorno visível para quem navega com o teclado (tecla Tab) */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+}
+
+.texto-suave { color: var(--texto-suave); }
+.texto-pequeno { font-size: 13px; color: var(--texto-suave); }
+.texto-centro { text-align: center; }
+
+
+/* ---------- 3. Barra do topo ---------- */
+.barra-topo { background-color: var(--branco); border-bottom: 1px solid var(--borda); }
+
+.barra-topo-conteudo {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--texto);
+}
+.logo:hover { text-decoration: none; }
+
+
+.logo-marca {
+    position: relative;
+    width: 26px;
+    height: 20px;
+    margin-top: 4px;
+    background-color: var(--verde);
+    border-radius: 2px 6px 6px 6px;
+}
+.logo-marca::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -4px;
+    width: 11px;
+    height: 4px;
+    background-color: var(--verde);
+    border-radius: 3px 3px 0 0;
+}
+
+.menu { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.menu a {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--texto);
+}
+.menu a:hover { background-color: var(--verde-claro); color: var(--verde-escuro); text-decoration: none; }
+.menu-usuario { margin: 0 4px 0 12px; font-size: 14px; color: var(--texto-suave); }
+
+
+/* ---------- 4. Conteúdo, rodapé e avisos ---------- */
+.conteudo {
+    flex: 1;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+}
+
+.rodape { padding: 20px 24px; text-align: center; font-size: 13px; color: var(--texto-suave); }
+
+.cabecalho-pagina {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.aviso { margin-bottom: 20px; padding: 12px 16px; border: 1px solid; border-radius: 8px; font-size: 15px; }
+.aviso-sucesso { background-color: var(--verde-claro); border-color: var(--verde-borda); color: var(--verde-escuro); }
+.aviso-erro { background-color: var(--vermelho-claro); border-color: #f0c6c2; color: var(--vermelho-escuro); }
+
+
+/* ---------- 5. Cartões ---------- */
+.cartao {
+    padding: 24px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+.cartao-tabela { padding: 4px 12px; }
+.cartao + p { margin-top: 14px; }
+.vazio { padding: 40px 24px; text-align: center; color: var(--texto-suave); }
+
+/* Página mais estreita (formulário e detalhes), para as linhas não ficarem longas demais */
+.pagina-estreita { max-width: 720px; }
+
+/* Cartão pequeno e centralizado (login, cadastro e confirmação) */
+.caixa-central { max-width: 420px; margin: 24px auto 0; padding: 32px; }
+.caixa-central h1 { font-size: 24px; }
+.caixa-central h1 + p { margin-bottom: 24px; }
+.rodape-caixa { margin: 24px 0 0; font-size: 15px; }
+
+
+/* ---------- 6. Botões ---------- */
+.botao {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--verde);
+    border-radius: 8px;
+    background-color: var(--verde);
+    color: var(--branco);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+}
+.botao:hover { background-color: var(--verde-escuro); border-color: var(--verde-escuro); text-decoration: none; }
+
+.botao-claro { background-color: var(--branco); border-color: var(--borda); color: var(--texto); }
+.botao-claro:hover { background-color: var(--cinza-claro); border-color: var(--borda); }
+
+.botao-perigo { background-color: var(--vermelho); border-color: var(--vermelho); }
+.botao-perigo:hover { background-color: var(--vermelho-escuro); border-color: var(--vermelho-escuro); }
+
+.botao-largo { width: 100%; }
+
+
+/* ---------- 7. Formulários ---------- */
+.formulario label { display: block; margin: 18px 0 6px; font-size: 14px; font-weight: 600; }
+.formulario > label:first-child { margin-top: 0; }
+
+.formulario input, .formulario select, .formulario textarea,
+.barra-busca input, .barra-busca select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: var(--branco);
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 15px;
+}
+.formulario input:focus, .formulario select:focus, .formulario textarea:focus,
+.barra-busca input:focus, .barra-busca select:focus { border-color: var(--verde); }
+
+.formulario textarea { min-height: 110px; resize: vertical; }
+.formulario .botao-largo { margin-top: 28px; }
+
+.linha-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.botoes-formulario { display: flex; flex-wrap: wrap; gap: 12px; }
+.formulario .botoes-formulario { margin-top: 28px; }
+
+
+/* ---------- 8. Categorias na página inicial (formato de pasta) ---------- */
+.grade-pastas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 28px 16px;
+    padding-top: 12px; /* espaço para a aba da pasta */
+}
+
+.pasta {
+    position: relative;
+    display: block;
+    padding: 18px 16px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 3px 10px 10px 10px;
+    color: var(--texto);
+}
+
+/* A "aba" da pasta */
+.pasta::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -11px;
+    width: 56px;
+    height: 11px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+}
+
+.pasta:hover, .pasta:hover::before { border-color: var(--verde); text-decoration: none; }
+
+.pasta-todos, .pasta-todos::before { background-color: var(--verde-claro); border-color: var(--verde-borda); }
+
+.pasta-nome { display: block; font-size: 16px; font-weight: 600; }
+.pasta-contagem { display: block; margin-top: 2px; font-size: 14px; color: var(--texto-suave); }
+
+
+/* ---------- 9. Busca e tabela de documentos ---------- */
+.barra-busca { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 16px; }
+.barra-busca input[type="text"] { flex: 1; min-width: 220px; width: auto; }
+.barra-busca select { width: auto; }
+.resultado-busca { margin-bottom: 10px; font-size: 14px; }
+
+.tabela-rolagem { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; }
+
+.tabela th {
+    padding: 12px;
+    border-bottom: 1px solid var(--borda);
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+.tabela td { padding: 14px 12px; border-bottom: 1px solid var(--borda); font-size: 15px; }
+.tabela tbody tr:last-child td { border-bottom: none; }
+
+.tabela .acoes { text-align: right; white-space: nowrap; }
+.tabela .acoes a { margin-left: 14px; font-size: 14px; font-weight: 500; }
+.coluna-data { white-space: nowrap; }
+.acao-excluir { color: var(--vermelho); }
+
+
+/* ---------- 10. Etiquetas e selos ---------- */
+.etiqueta {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: var(--cinza-claro);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.selo {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.selo-verde { background-color: var(--verde-claro); color: var(--verde-escuro); }
+.selo-vermelho { background-color: var(--vermelho-claro); color: var(--vermelho-escuro); }
+.selo-cinza { background-color: var(--cinza-claro); color: var(--texto-suave); }
+
+
+/* ---------- 11. Detalhes do documento ---------- */
+.detalhes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+.detalhes-titulo { margin-bottom: 2px; font-size: 14px; color: var(--texto-suave); }
+.detalhes-largo { grid-column: 1 / -1; }
+.detalhes .selo { margin-left: 8px; }
+.texto-com-quebras { white-space: pre-line; }
+
+
+/* ---------- 12. Telas pequenas (celular) ---------- */
+@media (max-width: 700px) {
+    .barra-topo-conteudo { flex-direction: column; align-items: flex-start; }
+    h1 { font-size: 24px; }
+    .linha-dupla, .detalhes { grid-template-columns: 1fr; }
+}

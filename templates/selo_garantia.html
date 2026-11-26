@@ -1,0 +1,10 @@
+{# Pequeno pedaço de HTML reaproveitado nas páginas: mostra o selo da garantia. #}
+{# Quem usa este arquivo precisa ter uma variável chamada "documento". #}
+{% set situacao = documento.situacao_garantia() %}
+{% if situacao == "Em garantia" %}
+    <span class="selo selo-verde">Em garantia</span>
+{% elif situacao == "Garantia vencida" %}
+    <span class="selo selo-vermelho">Garantia vencida</span>
+{% else %}
+    <span class="selo selo-cinza">Sem garantia</span>
+{% endif %}

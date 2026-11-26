@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}ArquiDoc{% endblock %} - ArquiDoc</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+
+    <!-- Barra do topo: aparece em todas as páginas -->
+    <header class="barra-topo">
+        <div class="barra-topo-conteudo">
+
+            <a href="{{ url_for('documento.inicio') }}" class="logo">
+                <span class="logo-marca"></span>
+                ArquiDoc
+            </a>
+
+            <nav class="menu">
+                {% if session.usuario_id %}
+                    <a href="{{ url_for('documento.inicio') }}">Início</a>
+                    <a href="{{ url_for('documento.listar') }}">Documentos</a>
+                    <a href="{{ url_for('documento.novo') }}">Novo documento</a>
+                    <span class="menu-usuario">Olá, {{ session.primeiro_nome }}</span>
+                    <a href="{{ url_for('usuario.sair') }}">Sair</a>
+                {% else %}
+                    <a href="{{ url_for('usuario.login') }}">Entrar</a>
+                    <a href="{{ url_for('usuario.cadastro') }}">Criar conta</a>
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="conteudo">
+
+        <!-- Avisos de sucesso ou erro, enviados pelo Python com flash() -->
+        {% for categoria, texto in get_flashed_messages(with_categories=true) %}
+            <div class="aviso aviso-{{ categoria }}">{{ texto }}</div>
+        {% endfor %}
+
+        <!-- Cada página preenche este espaço com o seu próprio conteúdo -->
+        {% block conteudo %}{% endblock %}
+
+    </main>
+
+    <footer class="rodape">
+        ArquiDoc, projeto de TCC da ETEC
+    </footer>
+
+</body>
+</html>

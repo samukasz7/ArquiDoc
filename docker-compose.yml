@@ -1,0 +1,10 @@
+
+services:
+  arquidoc:
+    build: .
+    container_name: arquidoc_web
+    ports:
+      - "8080:5000"
+    volumes:
+      - ./banco:/app/banco
+    restart: unless-stopped

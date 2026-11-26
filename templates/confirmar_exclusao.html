@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block titulo %}Excluir documento{% endblock %}
+
+{% block conteudo %}
+<section class="cartao caixa-central">
+    <h1>Excluir documento</h1>
+    <p>Você vai excluir <strong>{{ documento.nome }}</strong>. Essa ação não pode ser desfeita.</p>
+
+    <form method="post" class="botoes-formulario">
+        <button type="submit" class="botao botao-perigo">Excluir documento</button>
+        <a href="{{ url_for('documento.detalhes', documento_id=documento.id) }}" class="botao botao-claro">Cancelar</a>
+    </form>
+</section>
+{% endblock %}
